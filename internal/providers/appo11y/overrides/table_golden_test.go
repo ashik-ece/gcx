@@ -1,4 +1,4 @@
-package overrides //nolint:testpackage
+package overrides //nolint:testpackage // Uses the unexported getOpts and its setup method.
 
 import (
 	"bytes"

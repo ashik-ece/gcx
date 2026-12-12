@@ -7,7 +7,7 @@ import (
 	"github.com/grafana/gcx/internal/agent"
 )
 
-func init() { //nolint:gochecknoinits
+func init() { //nolint:gochecknoinits // init runs on import, so every test binary that imports testutils starts without host agent-mode env vars.
 	// Clear agent-mode env vars so that tests are not affected by the
 	// host environment (e.g. CLAUDECODE=1 inside Claude Code sessions).
 	// Without this, agent.init() caches the host state and BindFlags

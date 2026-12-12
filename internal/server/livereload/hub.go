@@ -30,7 +30,7 @@ type hub struct {
 	unregister chan *connection
 }
 
-//nolint:gochecknoglobals
+//nolint:gochecknoglobals // One process-wide hub shared by the live-reload handlers and its run goroutine.
 var wsHub = hub{
 	broadcast:   make(chan []byte),
 	register:    make(chan *connection),

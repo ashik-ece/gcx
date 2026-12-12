@@ -35,7 +35,7 @@ import (
 	"sigs.k8s.io/yaml"
 )
 
-var testPNG = func() []byte { //nolint:gochecknoglobals
+var testPNG = func() []byte { //nolint:gochecknoglobals // Read-only fixture, built once for the whole test file.
 	var buf bytes.Buffer
 	if err := png.Encode(&buf, image.NewRGBA(image.Rect(0, 0, 1, 1))); err != nil {
 		panic(err)

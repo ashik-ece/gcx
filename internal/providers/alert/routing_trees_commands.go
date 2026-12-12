@@ -32,7 +32,7 @@ const (
 // defaultRoutingTreeNames are the names Grafana accepts for the default tree.
 // Deleting the default tree resets it rather than removing it.
 //
-//nolint:gochecknoglobals
+//nolint:gochecknoglobals // Read-only lookup list, never modified.
 var defaultRoutingTreeNames = []string{"user-defined", "default"}
 
 const apiVersionFlagUsage = "API version to use (e.g. " + routingTreesGroup + "/v1beta1); defaults to the server's preferred version"

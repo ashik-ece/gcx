@@ -22,7 +22,7 @@ type orderedYAMLCodec struct {
 // declaration order on encode (via go-yaml) while decoding with the standard
 // YAMLCodec. Use as a drop-in replacement for NewYAMLCodec() wherever key
 // order in YAML output must match struct field order.
-func NewOrderedYAMLCodec() Codec { //nolint:ireturn
+func NewOrderedYAMLCodec() Codec { //nolint:ireturn // orderedYAMLCodec is unexported, so the constructor returns the Codec interface.
 	return &orderedYAMLCodec{dec: NewYAMLCodec()}
 }
 

@@ -12,7 +12,7 @@ import (
 // correction in ErrorToDetailedError, but any box chars that arrive in Details
 // or Suggestions (e.g., from future code paths) are stripped here so they
 // never leak into agent-mode JSON output.
-var boxCharsReplacer = strings.NewReplacer( //nolint:gochecknoglobals
+var boxCharsReplacer = strings.NewReplacer( //nolint:gochecknoglobals // Read-only after init; strings.Replacer is safe for concurrent use.
 	"│", "|", "├", "+", "─", "-", "└", "+",
 	"┌", "+", "┐", "+", "┘", "+", "▶", ">",
 	"◆", "*", "●", "*",

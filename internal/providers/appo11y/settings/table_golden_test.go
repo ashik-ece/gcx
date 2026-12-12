@@ -1,4 +1,4 @@
-package settings //nolint:testpackage
+package settings //nolint:testpackage // Uses the unexported getOpts and its setup method.
 
 import (
 	"bytes"

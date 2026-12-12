@@ -69,7 +69,7 @@ func GetEntity[T any](ctx context.Context, c *Client, entityType, name string, s
 	defer resp.Body.Close()
 
 	if resp.StatusCode == http.StatusNoContent {
-		return nil, nil //nolint:nilnil
+		return nil, nil //nolint:nilnil // HTTP 204 means the entity was not found, which is reported as no result rather than an error.
 	}
 	if resp.StatusCode >= 400 {
 		return nil, ReadError(resp)

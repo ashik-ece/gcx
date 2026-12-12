@@ -155,7 +155,7 @@ func GetVersion(ctx context.Context, cfgCtx *config.Context) (*semver.Version, s
 		// Intentionally discarding parseErr: the health probe succeeded and
 		// callers handle a nil parsed version + non-empty raw string as
 		// "reachable but version not in a parseable form" (see function doc).
-		return nil, raw, nil //nolint:nilerr
+		return nil, raw, nil //nolint:nilerr // An unparseable version is not a failure; report the raw string without a parsed version.
 	}
 	return parsed, raw, nil
 }

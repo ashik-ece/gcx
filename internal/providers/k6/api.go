@@ -14,7 +14,7 @@ import (
 //
 // The interface is intentionally broad. It is the single compile-time contract
 // for both client implementations.
-type API interface { //nolint:interfacebloat
+type API interface { //nolint:interfacebloat // One contract shared by ProxyClient and DirectClient, so it lists every k6 operation.
 	Token(ctx context.Context) (string, error)
 	ValidateCloudAuth(ctx context.Context) (*AuthValidation, error)
 

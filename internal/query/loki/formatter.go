@@ -19,7 +19,7 @@ type rawQueryCodec struct{}
 
 // NewRawQueryCodec returns a codec that prints the original log line bodies
 // without adding timestamps, labels, or structured parsing.
-func NewRawQueryCodec() format.Codec { //nolint:ireturn
+func NewRawQueryCodec() format.Codec { //nolint:ireturn // rawQueryCodec is unexported, so the constructor returns the format.Codec interface.
 	return &rawQueryCodec{}
 }
 

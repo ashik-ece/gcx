@@ -1,4 +1,4 @@
-package instances //nolint:testpackage
+package instances //nolint:testpackage // Uses the unexported listOpts and its setup method.
 
 import (
 	"bytes"
